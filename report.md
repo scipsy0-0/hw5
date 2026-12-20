@@ -116,7 +116,48 @@ curl http://127.0.0.1:8000/mcp \
 ## 8. Контейнер на ВМ
 
 - Мои команды сборки и запуска:
+```
+sudo docker build -t hw5:1 .
+```
+
+```
+sudo docker run -d --name hw5 -p 127.0.0.1:8000:8000 hw5:1
+```
+
 - Вывод одного сеанса на ВМ: `docker ps`, список инструментов и вызов поиска с результатом:
+
+
+docker ps
+![alt text](image.png)
+
+
+список инструментов
+```
+curl http://127.0.0.1:8000/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -H 'MCP-Protocol-Version: 2025-11-25' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+```
+
+```
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}
+```
+
+
+вызов поиска
+
+```
+curl http://127.0.0.1:8000/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -H 'MCP-Protocol-Version: 2025-11-25' \
+  -d '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"lookup_club_room","arguments":{"club_id":"orbit"}}}'
+```
+
+```
+{"jsonrpc":"2.0","id":4,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}
+```
 
 ## 10. Вопрос ассистенту
 
