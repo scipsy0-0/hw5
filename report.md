@@ -133,6 +133,38 @@ docker ps
 ![alt text](image.png)
 
 
+initialize
+
+```
+curl http://127.0.0.1:8000/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"club-client","version":"1.0"}}}'
+```
+
+```
+{"jsonrpc":"2.0","id":1,"result":{"capabilities":{"prompts":{"listChanged":false},"resources":{"listChanged":false,"subscribe":false},"tools":{"listChanged":false}},"protocolVersion":"2025-11-25","serverInfo":{"name":"Клубное расписание","version":"0.1.0"}}}
+```
+
+notifications/initialized
+
+```
+ curl -i http://127.0.0.1:8000/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -H 'MCP-Protocol-Version: 2025-11-25' \
+  -d '{"jsonrpc":"2.0","method":"notifications/initialized"}'
+```
+
+```
+HTTP/1.1 202 Accepted
+date: Sun, 20 Dec 2026 18:50:27 GMT
+server: uvicorn
+content-type: application/json
+content-length: 0
+
+```
+
 список инструментов
 ```
 curl http://127.0.0.1:8000/mcp \
@@ -172,6 +204,8 @@ curl http://127.0.0.1:8000/mcp \
 ```
 {"jsonrpc":"2.0","id":5,"result":{"content":[{"text":"Клуб не найден","type":"text"}],"isError":false,"structuredContent":{"result":"Клуб не найден"}}}
 ```
+
+скрин что это один сеанс
 
 ![alt text](image-1.png)
 
